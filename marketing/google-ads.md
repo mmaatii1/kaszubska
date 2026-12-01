@@ -1,7 +1,7 @@
 # Kaszubska Osada – Google Ads
 
 Strona: https://kaszubskaosada.com.pl/ · Tel.: +48 500 299 775
-Fakty użyte w tekstach: 8 domów (4 dostępne, 4 zarezerwowany, 2, 2a i 4a sprzedane), od 388 000 zł brutto (8% VAT), 51–56 m², działka 176–262 m², taras, parking, księga wieczysta, stan deweloperski, rabat 3–5% / do 22 000 zł (do 31.12.2026), odbiór kluczy 2026, jezioro Graniczne (2 plaże), gm. Kołczygłowy, Bytów 30 min, Słupsk 45 min, Ustka 1h 10 min, najem przez Rental24, szac. ~7,5% rocznie (szacunek, nie gwarancja).
+Fakty użyte w tekstach: 8 domów (4 dostępne, 2, 2a, 4 i 4a sprzedane), od 388 000 zł brutto (8% VAT), 51–56 m², działka 176–262 m², taras, parking, księga wieczysta, stan deweloperski, rabat 3–5% / do 22 000 zł (do 31.12.2026), odbiór kluczy 2026, jezioro Graniczne (2 plaże), gm. Kołczygłowy, Bytów 30 min, Słupsk 45 min, Ustka 1h 10 min, najem przez Rental24, szac. ~7,5% rocznie (szacunek, nie gwarancja).
 
 Limity: nagłówek 30, długi nagłówek 90, opis 90, krótki opis (PMax) 60, nazwa firmy 25, ścieżka 15, link podstrony 25/35, rozszerzenie objaśnień 25, snippet 25. Wszystko poniżej sprawdzone skryptem.
 
@@ -108,7 +108,7 @@ H1–H3 do przypięcia (opcjonalnie): pozycja 1 – „Domy na Kaszubach”, poz
   - od 388 000 zł – „Działka 176 m², taras, parking”
   - od 393 000 zł – „Działka 213 m², taras, parking”
   - od 408 000 zł – „Działka 194 m², taras, parking”
-  (nazwy dopasuj do numerów domów z kart; dostępne ceny: 388, 393, 408, 413 tys. zł – 388 tys. zł (4) jest zarezerwowane, 4a, 2 i 2a sprzedane; sprawdzić pozycje przy każdej sprzedaży)
+  (nazwy dopasuj do numerów domów z kart; dostępne ceny: 388, 393, 408, 413 tys. zł – 2, 2a, 4 i 4a sprzedane; sprawdzić pozycje przy każdej sprzedaży)
 - Rozszerzenie promocji: „Rabat do 22 000 zł”, ważne do 31.12.2026, kwota rabatu do 22 000 PLN
 
 ## Słowa kluczowe (Search)

@@ -2681,13 +2681,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
 
       <!-- 4 -->
-      <article class="ko-card ko-reserved" data-num="6" data-status="reserved" data-price="387000" data-plot="289">
+      <article class="ko-card ko-sold" data-num="6" data-status="sold" data-price="0" data-plot="289">
         <div class="ko-media">
           <img class="ko-img-base" src="zdjecia/budynek-wiz-new-size-768x509.webp" alt="" loading="lazy" width="768" height="509" />
           <img class="ko-img-color ko-left" src="zdjecia/budynek-wiz-new-size-768x509.webp" alt="Model 3D budynku – zaznaczony Domek 4" loading="lazy" width="768" height="509" />
           <div class="ko-media-top">
-            <span class="ko-status">Zarezerwowany</span>
-            <span class="ko-pct">−3%</span>
+            <span class="ko-status">Sprzedany</span>
           </div>
           <span class="ko-side ko-side-left">Lewa część bliźniaka</span>
           <div class="ko-num">4</div>
@@ -2697,25 +2696,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h3 class="ko-title">Domek 4</h3>
             <div class="ko-sub">Bliźniak · 2 kondygnacje · układ standard</div>
           </div>
-          <div class="ko-price-box">
-            <div class="ko-price-row"><span class="ko-price">387 000 zł</span><s class="ko-old">399 000 zł</s></div>
-            <div class="ko-bonus"><i class="ph-bold ph-thermometer" aria-hidden="true"><svg><use href="#b-thermometer"></use></svg></i> <span><strong>+ pompa ciepła 3 kW</strong> z klimatyzacją w cenie</span></div>
-            <div class="ko-price-meta"><span class="ko-save">Oszczędzasz 12 000 zł</span><span>7 588 zł/m²</span></div>
-            <div class="ko-lowest">Najniższa cena z 30 dni: <span class="ko-nw">387 000 zł</span></div>
-          </div>
+          <div class="ko-sold-note">Ten dom znalazł już właściciela. Zapytaj o podobny układ – domki 1, 3.</div>
           <div class="ko-specs">
             <div class="ko-spec"><i class="ph-bold ph-ruler" aria-hidden="true"><svg><use href="#b-ruler"></use></svg></i><div><strong>51 m²</strong><span>pow. użytkowa</span></div></div>
             <div class="ko-spec"><i class="ph-bold ph-tree" aria-hidden="true"><svg><use href="#b-tree"></use></svg></i><div><strong>289 m²</strong><span>własna działka</span></div></div>
             <div class="ko-spec"><i class="ph-bold ph-umbrella" aria-hidden="true"><svg><use href="#b-umbrella"></use></svg></i><div><strong>Taras</strong><span>deska sosnowa</span></div></div>
             <div class="ko-spec"><i class="ph-bold ph-car" aria-hidden="true"><svg><use href="#b-car"></use></svg></i><div><strong>1 miejsce</strong><span>parking</span></div></div>
-          </div>
-          <div class="ko-reserved-note">Dom jest zarezerwowany. Jeśli rezerwacja nie dojdzie do skutku, wróci do sprzedaży – zostaw kontakt, a damy znać.</div>
-          <div class="ko-actions">
-            <a class="ko-btn-primary" href="#kontakt"><i class="ph-bold ph-chat-circle-text" aria-hidden="true"><svg><use href="#b-chat-circle-text"></use></svg></i> Zostaw kontakt</a>
-            <div class="ko-btn-row">
-              <a class="ko-btn-ghost" href="karty/4-4A-New.pdf" target="_blank"><i class="ph-bold ph-file-pdf" aria-hidden="true"><svg><use href="#b-file-pdf"></use></svg></i> Karta + rzut</a>
-              <a class="ko-btn-ghost" href="#standard"><i class="ph-bold ph-download-simple" aria-hidden="true"><svg><use href="#b-download-simple"></use></svg></i> Standard</a>
-            </div>
           </div>
         </div>
       </article>
@@ -4225,9 +4211,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       4: ['Domek 4', 'Domek 4a']
     };
     // [left sold, right sold] per building
-    const SOLD = { 2: [true, true], 4: [false, true] };
+    const SOLD = { 2: [true, true], 4: [true, true] };
     // [left reserved, right reserved]: still opens the data sheet
-    const RESERVED = { 4: [true, false] };
+    const RESERVED = {};
 
     let activeBld = null;
     const modal    = document.getElementById('halfModal');
