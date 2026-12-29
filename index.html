@@ -1743,60 +1743,8 @@
       .ko-prefs-no:hover { color: #fff; }
     }
 
-    .float-phone {
-      position: fixed;
-      right: 1.5rem;
-      bottom: 2rem;
-      z-index: 310;
-      /* lifted above the cookie banner with transform (animating `bottom` = layout shift) */
-      transform: translateY(calc(-1 * var(--cookie-h, 0px)));
-      transition: transform .4s ease, opacity .25s ease, visibility 0s;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: .45rem;
-    }
-    .float-phone.float-hidden { opacity: 0; visibility: hidden; transition: transform .4s ease, opacity .25s ease, visibility 0s linear .25s; }
-    .float-phone-label {
-      background: var(--forest);
-      color: var(--gold-light);
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: .25rem .65rem;
-      border-radius: 4px;
-      white-space: nowrap;
-      animation: fadeInLabel .4s ease .6s both;
-    }
-    @keyframes fadeInLabel {
-      from { opacity: 0; transform: translateY(4px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .float-phone-link {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      background: var(--gold);
-      color: #fff;
-      padding: 1rem 1.6rem 1rem 1.3rem;
-      border-radius: 100px;
-      font-weight: 700;
-      font-size: .95rem;
-      letter-spacing: .02em;
-      white-space: nowrap;
-      box-shadow: 0 4px 24px rgba(201,149,58,.55);
-      transition: background .25s, box-shadow .25s, transform .25s;
-      position: relative;
-    }
-    .float-phone-link i { font-size: 22px; }
-    .float-phone-link:hover {
-      background: #b07e25;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 32px rgba(201,149,58,.7);
-    }
     /* Pulse ring: transform + opacity only (box-shadow animations repaint every frame) */
-    .float-phone-link::after, .offer-popup-call::after {
+    .offer-popup-call::after {
       content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
       border: 2px solid rgba(201,149,58,.7);
       animation: phoneRing 2.4s ease-out infinite;
@@ -1811,7 +1759,7 @@
       position: fixed;
       inset: 0;
       background: rgba(10,20,12,.72);
-      z-index: 320; /* nad pływającym telefonem (300) i banerem cookies (310) */
+      z-index: 320; /* nad banerem cookies (310) */
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2254,9 +2202,6 @@
       .domy-gallery img:first-child { height: 220px; }
       .gallery-thumbs { display: none; }
       .gallery-dots { display: flex; }
-      .float-phone-num { font-size: .8rem; }
-      .float-phone-link { padding: .75rem 1.1rem .75rem .95rem; font-size: .82rem; }
-      .float-phone { right: 1rem; bottom: 1.5rem; }
       .footer-social-block { flex-wrap: wrap; gap: .6rem; }
     }
 
@@ -2283,7 +2228,7 @@
       .aerial-section img { max-height: 340px; }
     }
     /* ─── CONTRAST ────────────────────────────────────────────── */
-    #offer-bar a, .btn-primary, .nav-links .nav-cta, .ko-prefs-yes, .float-phone-link, .offer-popup-banner,
+    #offer-bar a, .btn-primary, .nav-links .nav-cta, .ko-prefs-yes, .offer-popup-banner,
     .offer-popup-form .btn-callback, .offer-popup-call, .offer-popup-sheet-call, .btn-submit { color: var(--on-gold); }
     .btn-submit-success, .btn-submit-error, .offer-popup-form .btn-callback-success { color: var(--white); }
     .eyebrow, .hl-gold, .seo-info-intro { color: var(--gold-text); }
@@ -2298,7 +2243,7 @@
         transition-duration: .01ms !important; transition-delay: 0s !important;
       }
       .reveal { opacity: 1; transform: none; }
-      .float-phone-link::after, .offer-popup-call::after { display: none; }
+      .offer-popup-call::after { display: none; }
     }
   </style>
 </head>
@@ -3321,15 +3266,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<!-- ─── FLOAT PHONE ────────────────────────────────────────────── -->
-<div class="float-phone">
-  <span class="float-phone-label">Zadzwoń teraz</span>
-  <a href="tel:+48500299775" class="float-phone-link" aria-label="Zadzwoń: +48 500 299 775">
-    <i class="ph ph-phone" aria-hidden="true"><svg><use href="#r-phone"></use></svg></i>
-    <span class="float-phone-num">+48 500 299 775</span>
-  </a>
-</div>
-
 <!-- ─── OFFER POPUP ─────────────────────────────────────────────── -->
 <div class="offer-popup-overlay" id="offerPopup" role="dialog" aria-modal="true" aria-label="Oferta Kaszubska Osada" style="display:none">
   <a href="tel:+48500299775" class="offer-popup-call" aria-label="Zadzwoń teraz: +48 500 299 775">
@@ -3476,25 +3412,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // bo zostałby sam blur bez możliwości kliknięcia. Zgody pozostają domyślnie odrzucone.
       if (!koPrefsShown()) return;
       document.documentElement.classList.add('ko-prefs-open');
-      syncCookieOffset();
     }, 600);
-    window.addEventListener('resize', syncCookieOffset);
   }
   function koPrefsShown() {
     if (!koPrefs || !koPrefs.classList.contains('visible')) return false;
     const cs = getComputedStyle(koPrefs);
     return koPrefs.getClientRects().length > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
   }
-  // keep the floating "Zadzwoń teraz" button above the cookie banner
-  function syncCookieOffset() {
-    const h = koPrefsShown() ? koPrefs.offsetHeight + parseFloat(getComputedStyle(koPrefs).bottom) : 0;
-    document.documentElement.style.setProperty('--cookie-h', h + 'px');
-  }
   function setCookieConsent(accepted) {
     try { localStorage.setItem('cookieConsent', accepted ? 'accepted' : 'rejected'); } catch (e) {}
     koPrefs.classList.remove('visible');
     document.documentElement.classList.remove('ko-prefs-open');
-    syncCookieOffset();
     if (accepted) {
       grantConsent();
       loadMetaPixel();
@@ -3569,16 +3497,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     aerialImg.style.transform = `translateY(${progress * 60}px) scale(1.08)`;
   }
   if (parallaxOn) aerialParallax();
-
-  // ── Floating call button: hidden while the hero (with its own "Zadzwoń") is on screen
-  const floatPhone = document.querySelector('.float-phone');
-  const heroBtns = document.querySelector('.hero-btns');
-  if (floatPhone && heroBtns && 'IntersectionObserver' in window) {
-    floatPhone.classList.add('float-hidden');
-    new IntersectionObserver(entries => {
-      entries.forEach(e => floatPhone.classList.toggle('float-hidden', e.isIntersecting));
-    }).observe(heroBtns);
-  }
 
   // ── Hero slider: slide 1 is in the HTML; slides 2-3 load after `load` + idle and join the
   // rotation only once their image is decoded (never rotate to an empty slide).

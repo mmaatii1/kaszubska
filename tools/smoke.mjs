@@ -113,8 +113,6 @@ async function run(width, ua, consent) {
       return c.bottom > b.top;
     });
     check(ctx, 'banner does not cover hero CTA', !ctaCovered);
-    const fpHidden = await page.evaluate(() => getComputedStyle(document.querySelector('.float-phone')).visibility === 'hidden');
-    check(ctx, 'float phone hidden while hero CTA visible', fpHidden);
     await page.tap(consent === 'accept' ? '.ko-prefs-yes' : '.ko-prefs-no');
     await sleep(700);
     check(ctx, 'banner hidden after choice', !(await isVisible(page, '#koPrefs')));
@@ -155,8 +153,6 @@ async function run(width, ua, consent) {
   const mev = (await events(page)).map(e => e[0] + (e[1].link_target ? ':' + e[1].link_target : ''));
   check(ctx, 'GA4 menu_open x3 + menu_click #oferta', mev.filter(e => e === 'menu_open').length === 6 && mev.includes('menu_click:#oferta'), mev.filter(e => /^menu/.test(e)));
   check(ctx, 'scroll unlocked after menu', !(await overflowLocked(page)));
-  const fpShown = await page.evaluate(() => getComputedStyle(document.querySelector('.float-phone')).visibility === 'visible');
-  check(ctx, 'float phone visible below the hero', fpShown);
 
   });
   await section(ctx, 'carousel', async () => {
